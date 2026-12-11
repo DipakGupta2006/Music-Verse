@@ -46,8 +46,8 @@ const registerUser = (async (req, res) => {
         const hash = await bcrypt.hash(password, 10)
 
         const newUser = await userModel.create({
-            name: trim(name),
-            email: trim(email).toLowerCase(),
+            name: name.trim(),
+            email: email.trim().toLowerCase(),
             password: hash
         })
 
@@ -101,7 +101,7 @@ const loginUser = (async (req, res) => {
 
     try{
 
-        const user = await userModel.findOne({ email: trim(email).toLowerCase() }).select("+password")
+        const user = await userModel.findOne({ email: email.trim().toLowerCase() }).select("+password")
 
         if(!user){
             return res.status(400).json({ message: "Invalid email or password" })
@@ -158,4 +158,18 @@ const logoutUser = (async (req, res) => {
 
 })
 
-module.exports = { registerUser, loginUser, logoutUser }
+
+
+const getMe = (async (req, res) => {
+    try {
+        const user = await userModel.findById(req.user.id)
+        if (!user) {
+            return res.status(404).json({ message: "User not found" })
+        }
+        res.status(200).json({ user })
+    } catch (error) {
+        return res.status(500).json({ message: "Internal server error" })
+    }
+})
+
+module.exports = { registerUser, loginUser, logoutUser, getMe }
