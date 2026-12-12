@@ -34,12 +34,14 @@ const songSchema = new mongoose.Schema(
 
         coverUrl: {
             type: String,
-            required: true
+            // required: true
+            default: ""
         },
 
         coverFileId: {
             type: String,
-            required: true
+            // required: true
+            dedault: ""
         },
 
         playCount: {
