@@ -1,6 +1,4 @@
 const songModel = require("../models/song.model")
-const likeModel = require("../models/like.model")
-const userModel = require("../models/user.model")
 const { uploadSong, uploadCover, deleteFile } = require("../services/storage.service")
 
 

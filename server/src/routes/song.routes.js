@@ -3,7 +3,7 @@ const router = express.Router()
 const authMiddleware = require("../middlewares/auth.middleware")
 const songController = require("../controllers/song.controller")
 const uploadMiddeware = require("../middlewares/upload.middleware") // multer
-
+const likeController = require("../controllers/like.controller")
 
 router.post(
     "/upload",
@@ -14,5 +14,8 @@ router.post(
 )
 
 router.get("/", authMiddleware.verifyJWT, songController.getAllSongs)
+
+router.post("/:id/like", authMiddleware.verifyJWT, likeController.toggleLike)
+router.get("/liked", authMiddleware.verifyJWT, likeController.getLikedSongs)
 
 module.exports = router
