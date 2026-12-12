@@ -1,7 +1,7 @@
-
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../api/axiosInstance';
+import AppNavbar from '../../components/AppNavbar';
 
 const Home = () => {
 
@@ -12,6 +12,7 @@ const Home = () => {
     const [logoutLoading, setLogoutLoading] = useState(false);
 
     const [songs, setSongs] = useState([]);
+const [likedIds, setLikedIds] = useState([]);
 
     // Get Logged-in User
     useEffect(() => {
@@ -63,6 +64,25 @@ const Home = () => {
 
     }, []);
 
+    // Get Liked Song Ids
+useEffect(() => {
+
+    const getLikedIds = async () => {
+
+        try {
+            const response = await api.get("/songs/liked");
+
+            setLikedIds(response.data.songs.map((song) => song._id));
+        }
+        catch (error) {
+            console.log(error.response?.data);
+        }
+    };
+
+    getLikedIds();
+
+}, []);
+
     // Logout Handler
     const handleSubmit = async (e) => {
 
@@ -89,6 +109,25 @@ const Home = () => {
         }
     };
 
+    // Like Handler
+// Like Handler
+const handleLike = async (id) => {
+
+    try {
+        const response = await api.post(`/songs/${id}/like`);
+
+        if (response.data.isLiked) {
+            setLikedIds((prev) => [...prev, id]);
+        }
+        else {
+            setLikedIds((prev) => prev.filter((x) => x !== id));
+        }
+    }
+    catch (error) {
+        console.log(error.response?.data);
+    }
+};
+
     // Loading Screen
     if (loading) {
         return <h2>Loading...</h2>;
@@ -101,6 +140,7 @@ const Home = () => {
 
     return (
         <div>
+            <AppNavbar />
 
             {/* User Information */}
             <h1>Welcome, {user.name}</h1>
@@ -177,6 +217,21 @@ const Home = () => {
 
                         {/* Audio Player */}
                         <audio controls src={song.audioUrl}></audio>
+
+                        {/* Like Button */}
+                        {/* Like Button */}
+<button
+    onClick={() => handleLike(song._id)}
+    style={{
+        fontSize: "22px",
+        cursor: "pointer",
+        border: "none",
+        background: "transparent",
+        marginTop: "10px"
+    }}
+>
+    {likedIds.includes(song._id) ? "❤️" : "🤍"}
+</button>
 
                     </li>
 

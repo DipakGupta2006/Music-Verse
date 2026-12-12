@@ -5,7 +5,9 @@ const PublicNavbar = () => {
   return (
     <div>
       <Link to="/home" >Home</Link>
-      hiiii
+      <br />
+      <Link to="/liked" >Like</Link>
+      
     </div>
   )
 }
