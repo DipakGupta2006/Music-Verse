@@ -35,13 +35,18 @@ const AppNavbar = ({ user }) => {
       <br />
       <input type="text" placeholder="Search songs..." />
       <br /><br />
+      
+      
+      <br /><br />
+
+
 
       <form onSubmit={handleSubmit}>
         <button type='submit'>Logout</button>
       </form>
 
      {user?.role === "user" ? (
-    <button>Become Artist</button>
+    <button><Link to="/become-artist" >/become-artist</Link></button>
 ) : "Studio"}
     </div>
   )
