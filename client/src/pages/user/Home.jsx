@@ -140,7 +140,7 @@ const handleLike = async (id) => {
 
     return (
         <div>
-            <AppNavbar />
+            <AppNavbar user={user} />
 
             {/* User Information */}
             <h1>Welcome, {user.name}</h1>

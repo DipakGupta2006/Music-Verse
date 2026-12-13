@@ -1,12 +1,43 @@
 
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+
 import AppNavbar from "../../components/AppNavbar";
 import api from '../../api/axiosInstance';
 
 const Liked = () => {
 
+    const navigate = useNavigate();
+
+    const [user, setUser] = useState(null);
     const [songs, setSongs] = useState([]);
+
     const [loading, setLoading] = useState(true);
+
+    // Get Logged-in User
+    useEffect(() => {
+
+        const getUser = async () => {
+
+            try {
+                const response = await api.get("/auth/me");
+
+                setUser(response.data.user);
+            }
+            catch (error) {
+
+                if (error.response?.status === 401) {
+                    navigate("/login", { replace: true });
+                }
+                else {
+                    console.log(error.response?.data);
+                }
+            }
+        };
+
+        getUser();
+
+    }, []);
 
     // Get All Liked Songs
     useEffect(() => {
@@ -21,7 +52,7 @@ const Liked = () => {
                 setSongs(response.data.songs);
             }
             catch (error) {
-                console.error(error);
+                console.error(error.response?.data || error.message);
             }
             finally {
                 setLoading(false);
@@ -32,12 +63,10 @@ const Liked = () => {
 
     }, []);
 
-
     // Toggle Like / Unlike
     const handleLike = async (id) => {
 
         try {
-
             const response = await api.post(`/songs/${id}/like`);
 
             console.log(response.data);
@@ -50,7 +79,6 @@ const Liked = () => {
                 );
 
             }
-
         }
         catch (error) {
 
@@ -62,22 +90,32 @@ const Liked = () => {
         }
     };
 
-
+    // Loading Screen
     if (loading) {
         return <h2>Loading liked songs...</h2>;
     }
 
+    // If User Not Found
+    if (!user) {
+        return null;
+    }
 
     return (
 
         <div>
 
-            <AppNavbar />
+            <AppNavbar user={user} />
 
+            {/* User Information */}
+            <h1>Welcome, {user.name}</h1>
+
+            <p>Email: {user.email}</p>
+            <p>Role: {user.role}</p>
+
+            {/* Liked Songs */}
             <h2>Liked Songs ❤️</h2>
 
             {songs.length === 0 && <p>No liked songs found</p>}
-
 
             <ul>
 
@@ -112,7 +150,6 @@ const Liked = () => {
 
                         )}
 
-
                         {/* Song Information */}
                         <h3>{song.title}</h3>
 
@@ -120,13 +157,11 @@ const Liked = () => {
                         <p>Genre: {song.genre}</p>
                         <p>Play count: {song.playCount}</p>
 
-
                         {/* Audio Player */}
                         <audio
                             controls
                             src={song.audioUrl}
                         />
-
 
                         {/* Unlike Button */}
                         <button
