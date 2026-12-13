@@ -17,10 +17,14 @@ const authRoutes = require("../src/routes/auth.routes")
 
 const songRoutes = require("../src/routes/song.routes")
 
+const artistRequestRoutes = require("../src/routes/artistRequest.routes")
+
 app.use("/api/auth", authRoutes)
 
 app.use("/api/songs", songRoutes)
 
+
+app.use("/api/artist-requests", artistRequestRoutes)
 
 
 
